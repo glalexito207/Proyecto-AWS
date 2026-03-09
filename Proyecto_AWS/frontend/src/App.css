@@ -1,0 +1,136 @@
+/* ------- Paleta de Colores Y Variables ------------------*/ 
+:root{
+  --color-fondo: #f4f7f6;
+  --color-primario: #2c3e50;
+  --color-secundario: #3498db;
+  --color-acento: #e74c3c;
+  --color-texto: #333;
+  --color-tarjeta: #fff;
+  --sombra-suave:  0 4px 6px rgba(0,0,0,0.1);
+  --radio-borde: 8px;
+}
+
+/* --- Estilos Globales ---*/
+body{
+  margin: 0;
+  font-family: 'Segoe IU', Roboto, Arial, Helvetica, sans-serif;
+  background-color: var(--color-fondo);
+  color: var(--color-texto);
+}
+
+.contenedor-pricipal {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+h1, h2, h3 {
+  color: var(--color-primario);
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 40px;
+  font-size: 2.5rem;
+}
+
+/* --- Formulario --- */
+form {
+  background-color: var(--color-tarjeta);
+  padding: 25px;
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra-suave);
+  margin-bottom: 40px;
+  border: none !important; /* Sobreescribe el estilo que pusimos temporalmente en JSX */
+}
+
+.grupo-formulario{
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+}
+
+label{
+  font-weight: 600;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+}
+
+input, select{
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+  transition: border-color 0.3s;
+}
+
+input:focus, select:focus{
+  outline: none;
+  border-color: var(--color-secundario);
+}
+
+button{
+  background-color: var(--color-secundario);
+  color: white;
+  border: none;
+  padding: 12px 20px;
+  font-size: 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  width: 100%;
+  font-weight: bold;
+  transition: background_color 0.3s;
+  margin-top: 10px;
+}
+
+button:hover{
+  background-color: #2980b9;
+}
+
+/* --- Cuadricula de Proyectos (CSS GRID) ---*/
+.lista-proyectos{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+/* --- Tarjetas Individuales --- */
+.tarjeta-proyecto{
+  background-color: var(--color-tarjeta);
+  padding: 20px;
+  border-radius: var(--radio-borde);
+  box-shadow: var(--sombra-suave);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s;
+}
+
+.tarjeta-proyecto:hover{
+  transform: translate(-5px);
+}
+
+.tarjeta-proyecto h3{
+  margin-top: 0;
+  border-bottom: 2px solid var(--color-fondo);
+  padding-bottom: 10px;
+}
+
+.tarjeta-proyecto p{
+  flex-grow: 1; /* Empuja la etiqueta hacia abajo si el texto es corto */
+  color: #555;
+  line-height: 1.5;
+}
+
+.etiqueta-categoria{
+  display: inline-block;
+  background-color: var(--color-primario);
+  color: white;
+  padding: 5px 10px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  align-self: flex-start;
+  margin-top: 15px;
+}
+
+
+

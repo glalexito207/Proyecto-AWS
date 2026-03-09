@@ -1,0 +1,36 @@
+
+services:
+
+# 1. Base de datos (PostgreSQL)
+  database:
+    image: postgres:15-alpine
+    environment:
+    POSTGRES_USER: ${POSTGRES_USER}
+    POSTGRES_PASSORD: ${POSTGRES_PASSWORD}
+    POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      - "5432:5432"
+
+  # 2.Servidor Backend (Node.js + Express)
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - database
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./backend:/app
+
+  # 3.Interfaz (React + Vite)
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+

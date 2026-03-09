@@ -1,0 +1,10 @@
+#Dependencias de Node
+node_modules/
+
+
+#Variables de entorno
+.env
+
+#Archivos del sistemas
+.DS_Store
+Thumbs.db

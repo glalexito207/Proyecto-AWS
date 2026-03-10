@@ -139,12 +139,38 @@ app.delete('/api/proyectos/:id', async(req, res) => {
 
     } catch (error){
         console.error('Error al eliminar el proyecto:', error);
-        res.status(404).json({ error: 'Error interno del servidor'})
+        res.status(500).json({ error: 'Error interno del servidor'})
     }
 
 });
 
+// Actualiza proyecto (PUT)
+app.put('/api/proyectos/:id', async (req, res) =>{
+    try{
+        const { id } = req.params; 
+        const { nombre, descripcion, categoria } = req.body;
+        
+        //Instruccion SQL para actualizar ($1, $2, $3 sonlos datos y $4 es el ID)
+        const query = `
+            UPDATE proyectos
+            SET nombre = $1, descripcion = $2, categoria = $3
+            WHERE id = $4
+            RETURNING *;
+            `;
+        const values = [nombre, descripcion, categoria, id];
 
+
+        const result = await pool.query(query, values);
+
+        if(result.rowCount === 0){
+            return res.status(404).json({error: 'Proyecto no encontrado' });
+        }
+        res.json(result.rows[0]);
+    } catch (error) {
+        console.error('Error al actualizar proyecto:', error);
+        req.status(500).json({ error: 'Error interno del servidor'});
+    }
+});
 
 
 

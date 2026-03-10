@@ -14,6 +14,8 @@ function App(){
   const [descripcion, setDescripcion] = useState('');
   const [categoria, setCategoria] = useState('Academico'); //Valor por defecto
   
+//Estado para saber si estamos editando y qué ID tiene el proyecto
+  const [idEdicion, setIdEdicion] = useState(null);
   //----------Funciones de Comunicacion con la API-----------
 
   //Funcion para pedir los proyectos (GET)
@@ -31,38 +33,47 @@ function App(){
 
   const manejarEnvio = async (evento) => {
     evento.preventDefault();
+    const datosProyecto = {nombre, descripcion, categoria};
   
-
-
-  const nuevoProyecto = {nombre, descripcion, categoria};
+  
   try {
-    const respuesta = await fetch('http://localhost:3000/api/proyectos', {
-      method: 'POST',
+    const url = idEdicion
+      ? `http://localhost:3000/api/proyectos/${idEdicion}`
+      :  `http://localhost:3000/api/proyectos`;
+    const metodo = idEdicion ? 'PUT' : 'POST';
+
+
+    const respuesta = await fetch(url, {
+      method: metodo,
       headers: {
         'Content-Type': 'application/json', //Le avisamos al backend que le mandamos JSON
       },
-      body: JSON.stringify(nuevoProyecto), //Convertimso el JS a texto 
+      body: JSON.stringify(datosProyecto), //Convertimso el JS a texto 
     });
   
-
-
   if (respuesta.ok) {
     //Si todo reposnde con exito (status 201):
     //Limpiamos las cajas de texto del formulario
 
-    setNombre('');
-    setDescripcion('');
-    setCategoria('Academico');
-
-    //Volvemos a pedir la lista de proyecto para que el nuevo aparezca
+    setNombre(''); setDescripcion(''); setCategoria('Academico');
+    setIdEdicion(null);
     cargarProyectos();
+    //Volvemos a pedir la lista de proyecto para que el nuevo aparezca
     } else {
-    console.error('El backen reporto un error al guardar');
+    console.error('El backend reporto un error al guardar/actualizar');
     }
   } catch (error) {
     console.error('Error de red al intentar guardar: ', error);
   }
 };
+
+const editarProyecto = (proyecto) => {
+  setNombre(proyecto.nombre); 
+  setDescripcion(proyecto.descripcion); 
+  setCategoria(proyecto.categoria);
+  setIdEdicion(proyecto.id);
+  window.scrollTo(0, 0); //Sube las pantalla automaticamente hacie el formulario
+}
 
 //Funcion para eliminar un proyecto 
 const eliminarProyecto = async (id) => {
@@ -90,6 +101,9 @@ const eliminarProyecto = async (id) => {
       console.error('Error de red al eliminar:', error);
   }
 };
+
+
+
 
   
 
@@ -130,8 +144,23 @@ return (
           </select>
         </div>
 
-        <button type='submit'>Guardar Proyecto</button>
-      </form>
+        {/* Boton Dinamico*/}
+        <button type='submit'>
+          {idEdicion ? 'Actualizar Proyecto' : 'Guardar Proyecto'}
+          </button>
+      
+
+      {/*Boton para cancelar la edicion y limpiar el formulario*/}
+      { idEdicion && (
+        <button type= "button" onClick={() => {
+         setNombre(''); setDescripcion(''); setCategoria('Academico'); setIdEdicion(null);
+        }} style={{ backgroundColor: 'gray', marginTop: '10px'}}>
+          Cancelar Edición
+        </button>
+      )}
+    </form>
+
+
 
       {/* Seleccion 2: Lista de Proyectos */}
       <h2>Mis Proyectos Registrados</h2>
@@ -147,12 +176,14 @@ return (
                 Categoría: {proyecto.categoria}
               </span>
 
-              {/*Boton de eliminar */}
-              <button onClick={() => eliminarProyecto(proyecto.id)}
-                style={{ backgroundColor: 'var(--color-acento)', marginTop: '15px' }}
-                >
-                  Eliminar Proyecto
-              </button>
+              <div style={{ display: 'flex', gap: '10px', marginTop: '15px'}}>
+                <button onClick={() => editarProyecto(proyecto)} style={{backgroundColor: 'var(--color-primario)', marginTop:  0 }}>
+                  Editar
+                  </button>
+                  <button onClick={() => eliminarProyecto(proyecto.id)} style= {{ backgroundColor: 'var(--color-acento)', margin: 0 }}>
+                    Eliminar
+                  </button>
+              </div>
             </div>
           ))}
         </div>
